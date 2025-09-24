@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/png" href="corazon.png">
+  <title>Acceso Especial</title>
+  <style>
+    /* ---------- Fondo animado con corazones ---------- */
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg,#ffafbd,#ffc3a0);
+      overflow:hidden;
+    }
+    body::before, body::after{
+      content:"";
+      position:absolute;
+      width:300%;
+      height:300%;
+      background:
+        radial-gradient(rgba(255,255,255,0.15) 2px, transparent 3px) repeat;
+      background-size:50px 50px;
+      animation: move 60s linear infinite;
+      top:-100%;
+      left:-100%;
+    }
+    body::after{
+      animation-direction: reverse;
+      opacity:0.3;
+    }
+    @keyframes move{
+      from{transform: translate(0,0);}
+      to{transform: translate(50px,50px);}
+    }
+
+    /* ---------- Caja de login ---------- */
+    .login-box{
+      position:relative;
+      z-index:1;
+      background:rgba(255,255,255,0.9);
+      padding:40px 45px;
+      border-radius:20px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+      text-align:center;
+      width:320px;
+      backdrop-filter: blur(4px);
+    }
+    h2{
+      margin:0 0 20px;
+      font-size:26px;
+      color:#e91e63;
+      font-weight:bold;
+    }
+    label{
+      display:block;
+      text-align:left;
+      font-weight:600;
+      color:#444;
+      margin-top:14px;
+    }
+    input{
+      width:100%;
+      padding:10px 12px;
+      margin-top:6px;
+      border-radius:10px;
+      border:1px solid #ddd;
+      font-size:15px;
+    }
+    input:focus{
+      outline:none;
+      border-color:#e91e63;
+      box-shadow:0 0 5px #f48fb1;
+    }
+    button{
+      width:100%;
+      margin-top:22px;
+      padding:12px;
+      background:linear-gradient(45deg,#ff5f6d,#ffc371);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      border:none;
+      border-radius:25px;
+      cursor:pointer;
+      transition:transform 0.2s;
+    }
+    button:hover{
+      transform:scale(1.05);
+    }
+    .error{
+      color:#d32f2f;
+      margin-top:12px;
+      font-weight:bold;
+    }
+
+    /* Corazón decorativo */
+    .heart{
+      width:60px;
+      height:60px;
+      background:#e91e63;
+      position:absolute;
+      top:-30px;
+      left:calc(50% - 30px);
+      transform:rotate(-45deg);
+      border-radius:0 0 0 0;
+      box-shadow:0 0 20px rgba(233,30,99,0.5);
+    }
+    .heart:before,
+    .heart:after{
+      content:"";
+      width:60px;
+      height:60px;
+      background:#e91e63;
+      border-radius:50%;
+      position:absolute;
+    }
+    .heart:before{top:-30px;left:0;}
+    .heart:after{left:30px;top:0;}
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="heart"></div>
+    <h2>Bienvenida, mi chiquita 💕</h2>
+    <form id="loginForm" onsubmit="return false;">
+      <label for="user">Usuario</label>
+      <input type="text" id="user" required>
+      <label for="pass">Contraseña</label>
+      <input type="password" id="pass" required>
+      <button type="submit">Entrar</button>
+      <div id="error" class="error"></div>
+    </form>
+  </div>
+
+  <script>
+    // Usuario y contraseña fijos
+    const USUARIO  = "cori";
+    const PASSWORD = "291007";
+
+    const form  = document.getElementById("loginForm");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", () => {
+      const u = document.getElementById("user").value.trim();
+      const p = document.getElementById("pass").value;
+      if (u === USUARIO && p === PASSWORD) {
+        window.location.href = "mes.html"; // página a la que quieres llevarla
+      } else {
+        error.textContent = "Usuario o contraseña incorrectos 💔";
+      }
+    });
+  </script>
+</body>
+</html>
